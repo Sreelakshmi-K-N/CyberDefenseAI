@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live Flow Collector | CyberDefense AI</title>
+  <link rel="stylesheet" href="{{ asset_url('css/app_shell.css') }}">
+</head>
+<body>
+  <div class="shell">
+    {% include '_nav.html' %}
+    <main class="content">
+      <p class="eyebrow">NETWORK DEFENSE</p>
+      <h1 class="title">Live flow collector</h1>
+      <p class="intro">Use the guided setup to connect this computer as an authorized sensor. It sends header-only flow summaries only: no packet contents or packet-capture files are stored, and collector controls never alter firewall rules. A potential attack is a review prompt, not a confirmed intrusion.</p>
+
+      <section class="card">
+        <h2>Collector status</h2>
+        <p id="monitor-notice" class="notice" role="status">Checking collector status…</p>
+        <div id="collector-status"></div>
+      </section>
+
+      <section class="card" id="management-card" hidden>
+        <h2>Enable live telemetry</h2>
+        <p>Name this computer and enable header-only traffic monitoring. CyberDefenseAI downloads a private pairing file automatically. The local launcher uses the normal network connection, so no interface or token setup is needed.</p>
+        <form id="enrollment-form">
+          <label for="collector-name">Computer name</label>
+          <input id="collector-name" name="name" maxlength="64" required placeholder="My laptop">
+          <button class="button" type="submit">Enable live telemetry</button>
+        </form>
+        <p id="enrollment-notice" class="notice" role="status"></p>
+        <div id="credential" hidden>
+          <p><strong>One final local step:</strong> In the CyberDefenseAI project folder, double-click <code>start_live_collector.cmd</code> and approve the Windows permission request. It finds the private setup file automatically, connects this computer, and begins the authorized header-only capture.</p>
+          <details>
+            <summary>Advanced setup instead</summary>
+            <p>For a different sensor or a non-Windows environment, use the private setup file with <code>python live_collector.py --config &lt;setup-file&gt;</code>. The collector uses Scapy's default connection unless an administrator supplies an interface explicitly.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recent live events</h2>
+        <p class="intro">Only events accepted from a running collector appear here. The live model uses protocol, both directions’ bytes and packets, duration, rate, and directional imbalance. This list refreshes automatically while this page is open.</p>
+        <div id="events"></div>
+      </section>
+
+      <section class="card">
+        <h2>Latest saved network assessment</h2>
+        <p id="latest-notice" class="notice" role="status">Loading latest saved result…</p>
+        <div id="result"></div>
+      </section>
+    </main>
+  </div>
+  <script src="{{ asset_url('js/network_live.js') }}" defer></script>
+</body>
+</html>

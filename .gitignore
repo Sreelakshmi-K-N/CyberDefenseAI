@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+.cyberdefense-development-secret
+social_defense.db
+*.db
+__pycache__/
+*.pyc
+*.sqlite3
+results/
+reports/
+CyberDefenseAI-*-setup.json
+# Most saved artifacts are local, very large, or require separate release
+# handling. The reviewed header-only live-flow bundle is small and is part of
+# the application contract, so include it in source-based deployments.
+models/saved/*
+!models/saved/live_flow_binary_detector.joblib
+!models/saved/live_flow_binary_detector_metadata.json
+models/results/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+# Authorised Meta Graph API exports may contain social-account metadata and
+# content. The collector recreates these local files from their documented
+# schemas; never commit a collected export or collection run status.
+dataset/social_media/*_unlabelled.csv
+dataset/social_media/collection_status.json
+tmp/

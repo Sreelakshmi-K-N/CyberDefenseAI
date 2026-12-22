@@ -1,0 +1,155 @@
+{
+  "model_version": "social-url-hybrid-v1",
+  "trained_at": "2026-10-10T14:29:54.173481+00:00",
+  "dataset": {
+    "path": "C:\\Users\\nandi\\OneDrive\\Desktop\\CyberdefenseAI\\dataset\\url_features_extracted1.csv",
+    "rows_read": 101219,
+    "rows_used": 101218,
+    "rows_excluded": 1,
+    "label_column": "ClassLabel"
+  },
+  "feature_contract": "social-url-lexical-v1",
+  "feature_names": [
+    "url_length",
+    "has_ip_address",
+    "dot_count",
+    "https_flag",
+    "url_entropy",
+    "token_count",
+    "subdomain_count",
+    "query_param_count",
+    "tld_length",
+    "path_length",
+    "has_hyphen_in_domain",
+    "number_of_digits",
+    "tld_popularity",
+    "suspicious_file_extension",
+    "domain_name_length",
+    "percentage_numeric_chars"
+  ],
+  "split": {
+    "method": "GroupShuffleSplit by registrable-domain approximation",
+    "train_rows": 57382,
+    "validation_rows": 23111,
+    "test_rows": 20725
+  },
+  "validated_hybrid_policy": {
+    "random_forest_weight": 0.25,
+    "xgboost_weight": 0.75,
+    "rule_weight": 0.1,
+    "threshold": 0.25,
+    "selection_partition": "validation",
+    "selection_metric": "f1"
+  },
+  "evaluation": {
+    "validation": {
+      "random_forest": {
+        "threshold": 0.5,
+        "precision": 0.995864,
+        "recall": 0.989264,
+        "f1": 0.992553,
+        "pr_auc": 0.999857,
+        "roc_auc": 0.999928,
+        "true_negative": 15535,
+        "false_positive": 31,
+        "false_negative": 81,
+        "true_positive": 7464,
+        "sample_count": 23111
+      },
+      "xgboost": {
+        "threshold": 0.5,
+        "precision": 0.995879,
+        "recall": 0.992975,
+        "f1": 0.994425,
+        "pr_auc": 0.999904,
+        "roc_auc": 0.999954,
+        "true_negative": 15535,
+        "false_positive": 31,
+        "false_negative": 53,
+        "true_positive": 7492,
+        "sample_count": 23111
+      },
+      "hybrid": {
+        "threshold": 0.25,
+        "precision": 0.995757,
+        "recall": 0.995229,
+        "f1": 0.995493,
+        "pr_auc": 0.998954,
+        "roc_auc": 0.998743,
+        "true_negative": 15534,
+        "false_positive": 32,
+        "false_negative": 36,
+        "true_positive": 7509,
+        "sample_count": 23111
+      }
+    },
+    "test": {
+      "random_forest": {
+        "threshold": 0.5,
+        "precision": 0.984267,
+        "recall": 0.998404,
+        "f1": 0.991285,
+        "pr_auc": 0.999909,
+        "roc_auc": 0.999932,
+        "true_negative": 12449,
+        "false_positive": 130,
+        "false_negative": 13,
+        "true_positive": 8133,
+        "sample_count": 20725
+      },
+      "xgboost": {
+        "threshold": 0.5,
+        "precision": 0.999877,
+        "recall": 0.99865,
+        "f1": 0.999263,
+        "pr_auc": 0.999949,
+        "roc_auc": 0.999964,
+        "true_negative": 12578,
+        "false_positive": 1,
+        "false_negative": 11,
+        "true_positive": 8135,
+        "sample_count": 20725
+      },
+      "hybrid": {
+        "threshold": 0.25,
+        "precision": 0.999509,
+        "recall": 0.998895,
+        "f1": 0.999202,
+        "pr_auc": 0.999428,
+        "roc_auc": 0.999116,
+        "true_negative": 12575,
+        "false_positive": 4,
+        "false_negative": 9,
+        "true_positive": 8137,
+        "sample_count": 20725
+      }
+    }
+  },
+  "monitoring": {
+    "feature_baseline": {
+      "url_length": {"mean": 33.8434875, "stddev": 14.73254014, "p05": 22.0, "p95": 61.0},
+      "has_ip_address": {"mean": 0.50200411, "stddev": 0.49999598, "p05": 0.0, "p95": 1.0},
+      "dot_count": {"mean": 2.9902757, "stddev": 0.88540907, "p05": 2.0, "p95": 4.0},
+      "https_flag": {"mean": 0.40251298, "stddev": 0.4904042, "p05": 0.0, "p95": 1.0},
+      "url_entropy": {"mean": 3.95439469, "stddev": 0.29470976, "p05": 3.55553315, "p95": 4.59058127},
+      "token_count": {"mean": 6.80746576, "stddev": 1.56198747, "p05": 5.0, "p95": 9.0},
+      "subdomain_count": {"mean": 1.55482556, "stddev": 0.54823805, "p05": 1.0, "p95": 2.0},
+      "query_param_count": {"mean": 1.0109442, "stddev": 0.1701428, "p05": 1.0, "p95": 1.0},
+      "tld_length": {"mean": 5.17888885, "stddev": 2.87412885, "p05": 2.0, "p95": 9.0},
+      "path_length": {"mean": 7.08980168, "stddev": 11.61931169, "p05": 0.0, "p95": 31.0},
+      "has_hyphen_in_domain": {"mean": 0.03291973, "stddev": 0.17842652, "p05": 0.0, "p95": 0.0},
+      "number_of_digits": {"mean": 8.57518037, "stddev": 8.67112088, "p05": 0.0, "p95": 17.0},
+      "tld_popularity": {"mean": 0.34517793, "stddev": 0.47542626, "p05": 0.0, "p95": 1.0},
+      "suspicious_file_extension": {"mean": 0.12686905, "stddev": 0.33282623, "p05": 0.0, "p95": 1.0},
+      "domain_name_length": {"mean": 6.37776655, "stddev": 5.26135478, "p05": 2.0, "p95": 17.0},
+      "percentage_numeric_chars": {"mean": 24.77056043, "stddev": 22.75752999, "p05": 0.0, "p95": 55.17241379}
+    },
+    "warning_standard_deviations": 2.0,
+    "note": "Baseline was reproduced from the original deterministic training split; runtime telemetry contains only numeric URL features, not submitted content or URLs."
+  },
+  "limitations": [
+    "Metrics apply only to this supplied labelled dataset and held-out domain groups.",
+    "The model is a URL classifier, not an account-identity, job-offer, or platform-content classifier.",
+    "Runtime feature extraction uses the documented social-url-lexical-v1 contract; monitor for data drift."
+  ]
+}

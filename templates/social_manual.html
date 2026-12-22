@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Social Threat Intelligence | CyberDefense AI</title>
+  <link rel="stylesheet" href="{{ asset_url('css/app_shell.css') }}">
+  <link rel="stylesheet" href="{{ asset_url('css/social_threat_intelligence.css') }}">
+</head>
+<body>
+  <div class="shell">
+    {% include '_nav.html' %}
+    <main class="content intelligence-page">
+      <p class="eyebrow">SOCIAL MEDIA THREAT INTELLIGENCE</p>
+      <h1 class="title">Evidence-backed social risk assessment</h1>
+      <p class="intro">The assessment always records configured rule evidence. A phishing-URL model is used only when a validated local model bundle is available. Platform collection and LLM investigation are never implied when they are not configured.</p>
+      <p id="capability-status" class="notice capability-status" role="status">Checking social investigation capability…</p>
+      <section class="card">
+        <h2>Authorised account assessment</h2>
+        <form id="threat-form">
+          <div class="grid">
+            <label>Platform<select name="platform" required><option value="instagram">Instagram</option><option value="x">X</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option></select></label>
+            <label>Username or public profile URL<input name="username_or_url" required maxlength="500"></label>
+            <label>Username (optional, for cross-platform candidate correlation)<input name="username" maxlength="128"></label>
+            <label>Followers<input name="followers" type="number" min="0"></label>
+            <label>Following<input name="following" type="number" min="0"></label>
+            <label>Account age (days)<input name="account_age_days" type="number" min="0"></label>
+            <label class="checkbox"><input name="default_profile_picture" type="checkbox"> Default profile picture</label>
+          </div>
+          <label>Bio<textarea name="bio" maxlength="5000"></textarea></label>
+          <label>Recent authorised public posts / comments<textarea name="posts" maxlength="5000"></textarea></label>
+          <label>Optional URL<input name="url" type="url" maxlength="2048"></label>
+          <label class="checkbox external-lookup"><input name="allow_external_reputation" type="checkbox"> Allow an approved external reputation provider to receive this URL, if the deployment enables it</label>
+          <button class="button" id="investigate-button" type="submit">Investigate submitted evidence</button>
+        </form>
+        <p id="notice" class="notice"></p>
+      </section>
+      <section id="results" hidden aria-live="polite">
+        <div class="assessment-head"><h2>Assessment result</h2><span id="level-badge" class="level-badge"></span></div>
+        <div id="summary" class="result-panel"></div>
+        <div class="detail-grid">
+          <article class="card"><h2>Detected indicators</h2><ul id="explanation" class="signal-list"></ul></article>
+          <article class="card"><h2>Recommended review action</h2><p id="action" class="action-copy"></p></article>
+        </div>
+        <section class="card"><h2>Investigation provenance</h2><div id="investigation" class="module-grid"></div></section>
+        <section class="card"><h2>Rule evidence</h2><div id="modules" class="module-grid"></div></section>
+        <section class="card"><h2>Reviewer outcome</h2><p class="review-copy">Confirm whether this assessment was correct. Feedback is saved to your account and is used for monitored retraining only after separate review.</p><div id="review-feedback" class="review-feedback"></div></section>
+      </section>
+    </main>
+  </div>
+  <script src="{{ asset_url('js/social_threat_intelligence.js') }}"></script>
+</body>
+</html>

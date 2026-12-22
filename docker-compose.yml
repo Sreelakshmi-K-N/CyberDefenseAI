@@ -1,0 +1,51 @@
+services:
+  app:
+    build: .
+    init: true
+    env_file:
+      - .env
+    environment:
+      CYBERDEFENSE_ENV: production
+      CYBERDEFENSE_DATA_DIR: /var/lib/cyberdefense
+      REDIS_URL: redis://redis:6379/0
+      CYBERDEFENSE_TRUST_PROXY: "true"
+      CYBERDEFENSE_FORCE_HTTPS: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - cyberdefense-data:/var/lib/cyberdefense
+    read_only: true
+    tmpfs:
+      - /tmp:uid=10001,gid=10001,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/readyz', timeout=3).status == 200"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  redis-data:
+  cyberdefense-data:

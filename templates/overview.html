@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Cyber Defence Command Center | CyberDefense AI</title>
+  <link rel="stylesheet" href="{{ asset_url('css/app_shell.css') }}">
+  <link rel="stylesheet" href="{{ asset_url('css/dashboard.css') }}">
+</head>
+<body class="dashboard-page">
+  <div class="shell">
+    {% include '_nav.html' %}
+    <main class="content dashboard-content">
+      <header class="command-hero" aria-labelledby="command-center-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="pulse-dot"></span> AUTONOMOUS SECURITY OPERATIONS</p>
+          <h1 id="command-center-title">AI Multi-Agent Cyber Defence <span>Command Center</span></h1>
+          <p class="hero-description">A unified operational view of coordinated network defence, social intelligence, explainable analysis, and evidence-led response workflows.</p>
+          <div class="hero-actions">
+            <a class="command-action primary" href="/network/manual">Run network assessment <span aria-hidden="true">→</span></a>
+            <a class="command-action" href="/social/manual">Investigate social evidence <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <section class="command-status glass-panel" aria-label="Command center status">
+          <div class="status-topline"><span class="status-orb" aria-hidden="true"></span><span id="system-state">SYSTEM INITIALISING</span></div>
+          <p id="notice" class="status-message">Checking service availability…</p>
+          <div class="status-divider"></div>
+          <div class="status-meta"><span>DATA SCOPE</span><strong>Private workspace</strong></div>
+          <div class="status-meta"><span>LAST REFRESH</span><strong id="refresh-time">—</strong></div>
+        </section>
+        <div class="hero-radar" aria-hidden="true"><span></span><i></i><b></b></div>
+      </header>
+
+      <section class="dashboard-section metrics-section" aria-labelledby="soc-metrics-title">
+        <div class="section-heading">
+          <div><p class="section-label">OPERATIONAL INTELLIGENCE</p><h2 id="soc-metrics-title">Professional SOC metrics</h2></div>
+          <p>Live totals from your saved network and social-security investigations.</p>
+        </div>
+        <div id="soc-metrics" class="soc-metrics" aria-live="polite">
+          <article class="soc-metric metric-loading"><span>Loading operational metrics…</span></article>
+        </div>
+        <p class="metrics-disclosure">Threat-intelligence match and MCP request totals are shown only when the current backend exposes those aggregate counters.</p>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="capabilities-title">
+        <div class="section-heading">
+          <div><p class="section-label">AUTONOMOUS DEFENCE PLATFORM</p><h2 id="capabilities-title">System capabilities</h2></div>
+          <p>Defence functions designed to work as a coordinated, evidence-aware system.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card"><span class="capability-icon">◈</span><h3>Multi-Agent Architecture</h3><p>Specialised agents collaborate across detection, assessment, response, and reporting.</p></article>
+          <article class="capability-card"><span class="capability-icon">⌘</span><h3>MCP Integration</h3><p>Connected tool services extend investigations with governed external context.</p></article>
+          <article class="capability-card"><span class="capability-icon">◌</span><h3>Explainable AI</h3><p>Model outputs are paired with explanation signals for accountable review.</p></article>
+          <article class="capability-card"><span class="capability-icon">⊞</span><h3>MITRE ATT&amp;CK Intelligence</h3><p>Threat findings are mapped to recognised tactics and techniques where available.</p></article>
+          <article class="capability-card"><span class="capability-icon">↻</span><h3>Adaptive Learning</h3><p>Stored outcomes support controlled learning and future model-governance review.</p></article>
+          <article class="capability-card"><span class="capability-icon">◇</span><h3>Model Integrity Protection</h3><p>Validated model bundles are checked before they are trusted for inference.</p></article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="ecosystem-title">
+        <div class="section-heading">
+          <div><p class="section-label">ORCHESTRATION TOPOLOGY</p><h2 id="ecosystem-title">AI Agent Ecosystem</h2></div>
+          <p>Two specialised defence pipelines working from input through review-ready outcomes.</p>
+        </div>
+        <div class="agent-ecosystem">
+          <article class="agent-domain network-domain">
+            <div class="domain-header"><div><span class="domain-marker">N</span><p>NETWORK DEFENCE AGENTS</p></div><span class="domain-state">PIPELINE</span></div>
+            <div class="agent-list"><span>Threat Detection</span><span>Attack Classification</span><span>Explainability</span><span>Risk Assessment</span><span>Threat Intelligence</span><span>Adaptive Learning</span><span>Firewall Automation</span><span>Incident Reporting</span></div>
+          </article>
+          <article class="agent-domain social-domain">
+            <div class="domain-header"><div><span class="domain-marker">S</span><p>SOCIAL DEFENCE AGENTS</p></div><span class="domain-state">PIPELINE</span></div>
+            <div class="agent-list"><span>Fake Account Detection</span><span>Phishing Detection</span><span>Scam Detection</span><span>Malware Detection</span><span>Impersonation Detection</span><span>URL Intelligence</span><span>Decision Engine</span><span>Evidence Investigation</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="pipelines-title">
+        <div class="section-heading">
+          <div><p class="section-label">DECISION FLOW</p><h2 id="pipelines-title">Visual architecture pipelines</h2></div>
+          <p>From a bounded input to a transparent operational outcome.</p>
+        </div>
+        <div class="pipeline-stack">
+          <article class="pipeline-card network-pipeline">
+            <div class="pipeline-intro"><span class="domain-marker">N</span><div><p>NETWORK SECURITY FLOW</p><small>Analysis and response pipeline</small></div></div>
+            <ol class="pipeline-track"><li>Input</li><li>Threat Detection</li><li>Classification</li><li>Explainability</li><li>Risk Assessment</li><li>Threat Intelligence</li><li>Firewall Response</li><li>Report Generation</li></ol>
+          </article>
+          <article class="pipeline-card social-pipeline">
+            <div class="pipeline-intro"><span class="domain-marker">S</span><div><p>SOCIAL INTELLIGENCE FLOW</p><small>Evidence-led investigation pipeline</small></div></div>
+            <ol class="pipeline-track"><li>Evidence</li><li>Detectors</li><li>URL Intelligence</li><li>Threat Correlation</li><li>Decision Agent</li><li>Investigation Result</li></ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section runtime-section" aria-labelledby="runtime-title">
+        <div class="section-heading">
+          <div><p class="section-label">RUNTIME POSTURE</p><h2 id="runtime-title">Active defence services</h2></div>
+          <p>Current availability reported by the existing platform status service.</p>
+        </div>
+        <div id="runtime-services" class="runtime-grid" aria-live="polite"><article class="runtime-card"><span>Loading component status…</span></article></div>
+      </section>
+
+      <section class="dashboard-section workspace-section" aria-labelledby="workspace-title">
+        <div class="section-heading"><div><p class="section-label">OPERATOR WORKSPACE</p><h2 id="workspace-title">Continue your investigation</h2></div></div>
+        <div class="workspace-grid">
+          <a class="workspace-card network-workspace" href="/network/manual"><span class="workspace-icon">◫</span><span class="workspace-label">NETWORK DEFENCE</span><strong>Analyse traffic observations</strong><small>Run a saved binary-risk assessment.</small><em>Open module →</em></a>
+          <a class="workspace-card social-workspace" href="/social/manual"><span class="workspace-icon">◌</span><span class="workspace-label">SOCIAL DEFENCE</span><strong>Investigate submitted evidence</strong><small>Review account indicators and URL intelligence.</small><em>Open module →</em></a>
+          <a class="workspace-card reports-workspace" href="/reports"><span class="workspace-icon">▣</span><span class="workspace-label">REPORTING</span><strong>Review saved evidence reports</strong><small>Open generated PDF, CSV, and JSON exports.</small><em>Open reports →</em></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="{{ asset_url('js/overview.js') }}" defer></script>
+</body>
+</html>

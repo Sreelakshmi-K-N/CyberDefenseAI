@@ -1,0 +1,9 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "metadata.json": "f2a6034c8fd53cacf11ee2af223f4c31d56f2fd7ae61ec2c5a70a5f11acd3627",
+    "random_forest_calibrated.joblib": "fa55196ed837f7a63c921dee8970a3d9c98aab1b562422128e75ff9b3d2facd1",
+    "xgboost_calibrated.joblib": "4aedb0bc4a8ef95618a4419a4155dc330bc2c72ea90bf09109c28e637b648187"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,121 @@
+{
+    "Generic": {
+        "mitre_technique": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "description": "Generic attacks may involve exploiting vulnerable services or applications.",
+        "cve_examples": [],
+        "mitigation": [
+            "Apply security patches regularly",
+            "Monitor exposed services",
+            "Use intrusion detection systems"
+        ]
+    },
+
+    "Exploits": {
+        "mitre_technique": "T1190",
+        "technique_name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access",
+        "description": "The attacker attempts to exploit a vulnerability in a public-facing application.",
+        "cve_examples": [
+            "CVE vulnerabilities may be associated with the targeted application"
+        ],
+        "mitigation": [
+            "Patch vulnerable software",
+            "Use web application firewalls",
+            "Restrict unnecessary public access"
+        ]
+    },
+
+    "Fuzzers": {
+        "mitre_technique": "T1499",
+        "technique_name": "Endpoint Denial of Service",
+        "tactic": "Impact",
+        "description": "Fuzzing attacks send unexpected or malformed inputs to identify weaknesses or disrupt services.",
+        "cve_examples": [],
+        "mitigation": [
+            "Validate and sanitize input",
+            "Monitor abnormal request patterns",
+            "Use rate limiting"
+        ]
+    },
+
+    "DoS": {
+        "mitre_technique": "T1498",
+        "technique_name": "Network Denial of Service",
+        "tactic": "Impact",
+        "description": "The attacker attempts to make network services unavailable by overwhelming the target.",
+        "cve_examples": [],
+        "mitigation": [
+            "Use rate limiting",
+            "Deploy DDoS protection",
+            "Monitor abnormal traffic volume"
+        ]
+    },
+
+    "Reconnaissance": {
+        "mitre_technique": "T1046",
+        "technique_name": "Network Service Scanning",
+        "tactic": "Discovery",
+        "description": "The attacker gathers information about available systems and network services.",
+        "cve_examples": [],
+        "mitigation": [
+            "Restrict unnecessary services",
+            "Use network segmentation",
+            "Monitor port scanning activity"
+        ]
+    },
+
+    "Backdoor": {
+        "mitre_technique": "T1059",
+        "technique_name": "Command and Scripting Interpreter",
+        "tactic": "Execution",
+        "description": "A backdoor may provide unauthorized access or remote control of a compromised system.",
+        "cve_examples": [],
+        "mitigation": [
+            "Isolate the affected system",
+            "Remove unauthorized software",
+            "Reset compromised credentials"
+        ]
+    },
+
+    "Shellcode": {
+        "mitre_technique": "T1055",
+        "technique_name": "Process Injection",
+        "tactic": "Defense Evasion",
+        "description": "Shellcode may be used to execute malicious code inside a target process.",
+        "cve_examples": [],
+        "mitigation": [
+            "Enable endpoint protection",
+            "Monitor suspicious process behavior",
+            "Apply security updates"
+        ]
+    },
+
+    "Worms": {
+        "mitre_technique": "T propagation",
+        "technique_name": "Network Propagation",
+        "tactic": "Lateral Movement",
+        "description": "Worms can automatically spread across connected systems.",
+        "cve_examples": [],
+        "mitigation": [
+            "Isolate infected systems",
+            "Segment the network",
+            "Block malicious traffic",
+            "Apply security patches"
+        ]
+    },
+
+    "Analysis": {
+        "mitre_technique": "T1595",
+        "technique_name": "Active Scanning",
+        "tactic": "Reconnaissance",
+        "description": "Analysis-related activity may involve probing systems to identify weaknesses.",
+        "cve_examples": [],
+        "mitigation": [
+            "Monitor scanning activity",
+            "Restrict exposed services",
+            "Use network intrusion detection"
+        ]
+    }
+}
